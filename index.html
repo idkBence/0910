@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Vue összefoglaló</title>
-    <script src="https://unpkg.com/vue@2/dist/vue.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -61,16 +61,17 @@
     </div>
 
     <script>
-        new Vue({
-            el: '#app',
-            data: {
-                message: 'Ez egy mustache példa.',
-                imageUrl: 'asd.png',
-                count: 0,
-                name: '',
-                isActive: true,
-                todos: ['Tanulás', 'Ismétlés', 'Dolgozat előkészítés'],
-                newTodo: ''
+        const app = Vue.createApp({
+            data() {
+                return {
+                    message: 'Ez egy mustache példa.',
+                    imageUrl: 'asd.png',
+                    count: 0,
+                    name: '',
+                    isActive: true,
+                    todos: ['Tanulás', 'Ismétlés', 'Dolgozat előkészítés'],
+                    newTodo: ''
+                }
             },
             methods: {
                 increaseCount() {
@@ -89,7 +90,7 @@
                     this.todos.splice(index, 1);
                 }
             }
-        });
+        }).mount("#app")
     </script>
 </body>
 
